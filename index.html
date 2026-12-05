@@ -5,6 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#061725">
 <title>Cabina Navideña · Función Legislativa La Rioja</title>
+
+<!-- Descripción SEO y vista previa en WhatsApp / Redes sociales -->
+<meta name="description" content="Sacá tu foto junto al árbol navideño, dejá tu saludo y mirala en vivo en el TV del patio. Función Legislativa La Rioja.">
+
+<!-- Open Graph (WhatsApp, Facebook, LinkedIn, etc.) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Función Legislativa La Rioja">
+<meta property="og:title" content="Cabina de Fotos Navideña · Función Legislativa La Rioja">
+<meta property="og:description" content="Sacá tu foto junto al árbol navideño, dejá tu saludo y mirala en vivo en el TV del patio.">
+<meta property="og:image" content="https://i.postimg.cc/SQ9KxHs7/consejos-tecnicos-para-hacer-fotos-en-Navidad.jpg">
+<meta property="og:image:secure_url" content="https://i.postimg.cc/SQ9KxHs7/consejos-tecnicos-para-hacer-fotos-en-Navidad.jpg">
+<meta property="og:image:alt" content="Cabina de Fotos Navideña de la Función Legislativa La Rioja">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cabina de Fotos Navideña · Función Legislativa La Rioja">
+<meta name="twitter:description" content="Sacá tu foto junto al árbol navideño, dejá tu saludo y mirala en vivo en el TV del patio.">
+<meta name="twitter:image" content="https://i.postimg.cc/SQ9KxHs7/consejos-tecnicos-para-hacer-fotos-en-Navidad.jpg">
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
 
@@ -276,7 +296,7 @@ textarea {
 
 <script>
 (() => {
-  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwdrZA-cBOXQ6Nd-MXIp3TN3iC8fMcRvyEP4rCQr1jmSZ49c-j93ReN7uVXUsyUejn_/exec';
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx1qDfAvNkEXIIOnjs0Q8JLnZLmtYawQkedrcrAJ4uAcjQy__wSCdjOzQ9jY7LHaR0Q/exec';
 
   const cameraInput = document.getElementById('cameraInput');
   const galleryInput = document.getElementById('galleryInput');
@@ -344,7 +364,7 @@ textarea {
 
   sendBtn.addEventListener('click', async () => {
     if (!compressedBase64) return;
-    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('PEGA_AQUI')) {
+    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('PEGA_AQUI') || !APPS_SCRIPT_URL.startsWith('https://script.google.com/macros/s/')) {
       setStatus('Falta configurar la URL de Apps Script en el código.', 'err');
       return;
     }
