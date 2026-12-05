@@ -231,7 +231,7 @@ textarea {
   <header>
     <div class="tag">🎄 Función Legislativa La Rioja</div>
     <h1>Cabina de Fotos Navideña</h1>
-    <p>Sacá tu foto junto al árbol y aparecera en el TV del patio.</p>
+    <p>Sacá tu foto junto al árbol y aparecerá en el TV del patio.</p>
   </header>
 
   <section class="card">
@@ -276,7 +276,7 @@ textarea {
 
 <script>
 (() => {
-  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxInfQ_AeCERt4vXk65s2W1a_dRmhQm4MPiGPJDB3JzIM2TUXSlbxpazS0sS5tQzwk0/exec';
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwdrZA-cBOXQ6Nd-MXIp3TN3iC8fMcRvyEP4rCQr1jmSZ49c-j93ReN7uVXUsyUejn_/exec';
 
   const cameraInput = document.getElementById('cameraInput');
   const galleryInput = document.getElementById('galleryInput');
@@ -300,7 +300,7 @@ textarea {
     statusMsg.className = 'status' + (type ? ' ' + type : '');
   }
 
-  // Comprime la imagen a máx 1280px y calidad 0.82 para subir rápido en red móvil
+  // Comprime la imagen a máx 1024px y calidad 0.78 para subir rápido en red móvil
   function processFile(file) {
     if (!file) return;
     setStatus('Preparando imagen...');
@@ -309,7 +309,7 @@ textarea {
     reader.onload = () => {
       const img = new Image();
       img.onload = () => {
-        const maxSide = 1280;
+        const maxSide = 1024;
         let { width, height } = img;
         if (width > maxSide || height > maxSide) {
           if (width > height) {
@@ -327,7 +327,7 @@ textarea {
         const ctx = c.getContext('2d');
         ctx.drawImage(img, 0, 0, width, height);
 
-        compressedBase64 = c.toDataURL('image/jpeg', 0.82);
+        compressedBase64 = c.toDataURL('image/jpeg', 0.78);
         previewImg.src = compressedBase64;
         placeholderTxt.style.display = 'none';
         previewBox.classList.add('has-photo');
@@ -359,6 +359,7 @@ textarea {
       // text/plain evita preflight CORS estricto con Google Apps Script
       const res = await fetch(APPS_SCRIPT_URL, {
         method: 'POST',
+        redirect: 'follow',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
           nombre,
@@ -367,8 +368,17 @@ textarea {
         })
       });
 
-      const data = await res.json();
-      if (!data.ok) throw new Error(data.error || 'Error al guardar');
+      const rawText = await res.text();
+      let data;
+      try {
+        data = JSON.parse(rawText);
+      } catch (_) {
+        throw new Error('Respuesta no válida de Apps Script (revisá que el acceso sea "Cualquier usuario").');
+      }
+
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || 'Error al guardar la foto.');
+      }
 
       setStatus(
         data.estado === 'APROBADA'
@@ -385,7 +395,7 @@ textarea {
       mensajeInput.value = '';
     } catch (err) {
       sendBtn.disabled = false;
-      setStatus('No se pudo subir la foto. Revisá tu conexión e intentá de nuevo.', 'err');
+      setStatus(`Error: ${err.message}`, 'err');
     }
   });
 })();
